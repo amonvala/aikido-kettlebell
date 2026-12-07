@@ -1025,7 +1025,7 @@
     /* =========================================================================
        0. VERSİYON & ÖNBELLEK TEMİZLEME (YÖNLENDİRMESİZ GÜVENLİ YAPI)
        ========================================================================= */
-    const APP_VERSION = '2.11.0';
+    const APP_VERSION = '2.11.1';
     try {
       const prevVersion = localStorage.getItem('aikido_kb_app_version');
       if (prevVersion !== APP_VERSION) {
@@ -2250,6 +2250,20 @@
       { category: 'general', text: "Zorluklar zihni güçlendirir, tıpkı ağır emeğin bedeni güçlendirdiği gibi.", author: "Seneca" },
       { category: 'general', text: "Önemli olan diğerlerinden üstün olmak değil, dünkü halinden üstün olmaktır.", author: "Jigoro Kano" },
       { category: 'general', text: "Savaşçı, kendi sınırlarını bildiği ve her gün onları bir adım öteye taşıdığı için yenilmezdir.", author: "Sun Tzu" },
+      { category: 'general', text: "Başarısızlık başarının anahtarıdır; her hata bize bir şey öğretir.", author: "Morihei Ueshiba" },
+      { category: 'general', text: "Yedi kez düş, sekiz kez kalk.", author: "Japon Atasözü" },
+      { category: 'general', text: "On bin farklı tekmeyi bir kez çalışmış adamdan korkmam; bir tekmeyi on bin kez çalışmış adamdan korkarım.", author: "Bruce Lee" },
+      { category: 'general', text: "Ne kadar yavaş gittiğin önemli değil, yeter ki durma.", author: "Konfüçyüs" },
+      { category: 'general', text: "Bin millik yolculuk tek bir adımla başlar.", author: "Lao Tzu" },
+      { category: 'general', text: "Disiplin, hedeflerle başarı arasındaki köprüdür.", author: "Jim Rohn" },
+      { category: 'general', text: "Kendine hükmedemeyen hiç kimse özgür değildir.", author: "Epiktetos" },
+
+      // Alfred Adler (Bireysel Psikoloji)
+      { category: 'general', text: "Önemli olan neyle doğduğumuz değil, sahip olduklarımızı nasıl kullandığımızdır.", author: "Alfred Adler" },
+      { category: 'general', text: "Yalnızca harekete güven. Hayat sözlerde değil, eylemlerde yaşanır.", author: "Alfred Adler" },
+      { category: 'general', text: "Durumlar bizi belirlemez; onlara verdiğimiz anlamlarla kendimizi biz belirleriz.", author: "Alfred Adler" },
+      { category: 'general', text: "İlkelerimiz için savaşmak, onlara göre yaşamaktan daha kolaydır.", author: "Alfred Adler" },
+      { category: 'general', text: "Eksiklik duygusu bir zayıflık değil, gelişme çabasının başladığı yerdir.", author: "Alfred Adler (Uyarlama)" },
 
       // Kilo Verme Hedefi İçin Motive Edici & Mizahi Tarihi Sözler
       { category: 'weight_loss', text: "Bedenine iyi bak; yaşamak zorunda olduğun tek yer orasıdır. (Ve evet, o son dilim baklavayı yakıyoruz!)", author: "Jim Rohn (Koç Eklentili)" },
@@ -2259,11 +2273,19 @@
       { category: 'weight_loss', text: "Ter, yağların ağlama sesidir. Şu an harika bir konser veriyorsun, devam et!", author: "Anonim Spor Bilgeliği" },
       { category: 'weight_loss', text: "Zafer iradededir; bir de o 8 kiloluk demir gülleyi yere bırakmadan tamamladığın son 10 saniyede!", author: "Napolyon Bonapart (Uyarlama)" },
       { category: 'weight_loss', text: "Hiçbir büyük şey aniden ortaya çıkmaz; tıpkı bir üzüm salkımı ya da yazlık elbiselerin tekrar bol gelmesi gibi.", author: "Epiktetos" },
+      { category: 'weight_loss', text: "Başarı, her gün tekrarlanan küçük çabaların toplamıdır.", author: "Robert Collier" },
+      { category: 'weight_loss', text: "Motivasyon seni başlatır, alışkanlık ise devam ettirir.", author: "Jim Ryun" },
+      { category: 'weight_loss', text: "Kettlebell yalan söylemez; tartı da sonunda senin tarafına geçer.", author: "Anonim Spor Bilgeliği" },
+      { category: 'weight_loss', text: "Yavaş ilerlemekten korkma; yerinde saymaktan kork.", author: "Çin Atasözü" },
 
       // Genç / Sağlıklı Gelişim Sözleri
       { category: 'youth_health', text: "Sağlam kafa sağlam vücutta bulunur; bugün attığın her doğru adım gelecekteki gücünün temelidir.", author: "Mustafa Kemal Atatürk" },
       { category: 'youth_health', text: "Ağaç yaşken eğilir değil, doğru yöne ve güneşe doğru dimdik büyür. Duruşunu koru!", author: "Anadolu Bilgeliği" },
-      { category: 'youth_health', text: "Mükemmellik bir eylem değil, bir alışkanlıktır. Bugün küçük ve doğru başla.", author: "Aristoteles" }
+      { category: 'youth_health', text: "Mükemmellik bir eylem değil, bir alışkanlıktır. Bugün küçük ve doğru başla.", author: "Aristoteles" },
+      { category: 'youth_health', text: "Hayatta en hakiki mürşit ilimdir.", author: "Mustafa Kemal Atatürk" },
+      { category: 'youth_health', text: "Eğitim, dünyayı değiştirmek için kullanabileceğin en güçlü silahtır.", author: "Nelson Mandela" },
+      { category: 'youth_health', text: "Su gibi ol: şekilsiz, esnek ve güçlü.", author: "Bruce Lee (Uyarlama)" },
+      { category: 'youth_health', text: "Damlaya damlaya göl olur.", author: "Türk Atasözü" }
     ];
 
     function getQuotesForActiveProfile() {
