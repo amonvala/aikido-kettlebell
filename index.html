@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>Metabolik Güç &amp; Aikido - Kettlebell Koçu (v2.10)</title>
+  <title>Metabolik Güç &amp; Aikido - Kettlebell Koçu (v2.11)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -35,10 +35,6 @@
       0%, 100% { transform: rotate(-18deg); }
       50% { transform: rotate(28deg); }
     }
-    @keyframes squatBob {
-      0%, 100% { transform: translateY(0px); }
-      45%, 65% { transform: translateY(18px); }
-    }
     @keyframes rowPull {
       0%, 100% { transform: translateY(10px); }
       50% { transform: translateY(-6px); }
@@ -51,18 +47,24 @@
       0%, 100% { transform: translateX(-14px) scale(0.95); }
       50% { transform: translateX(14px) scale(1.05); }
     }
-    @keyframes marchStep {
-      0%, 100% { transform: translateY(0px); }
-      25% { transform: translateY(-8px); }
-      75% { transform: translateY(-8px); }
+    /* Yerinde diz çekme: uyluk kalçadan öne kalkar, kaval kemiği dizden dik kalır.
+       İki bacak yarım tur arayla çalışır; bir ayak hep yerdedir (zıplama yok). */
+    @keyframes kneeThigh {
+      0%, 50%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-75deg); }
+    }
+    @keyframes kneeShin {
+      0%, 50%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(75deg); }
     }
 
     .anim-swing { transform-origin: 60px 42px; animation: swingPendulum 1.6s ease-in-out infinite; }
-    .anim-squat { animation: squatBob 2.2s ease-in-out infinite; }
     .anim-row { animation: rowPull 1.5s ease-in-out infinite; }
     .anim-press { animation: floorPress 1.6s ease-in-out infinite; }
     .anim-halo { animation: haloOrbit 2.4s ease-in-out infinite; }
-    .anim-march { animation: marchStep 1.2s ease-in-out infinite; }
+    .knee-thigh { transform-origin: 70px 68px; animation: kneeThigh 2.4s ease-in-out infinite; }
+    .knee-shin { transform-origin: 70px 87px; animation: kneeShin 2.4s ease-in-out infinite; }
+    .knee-thigh.knee-b, .knee-shin.knee-b { animation-delay: -1.2s; }
 
     /* Antrenman modalı: aşamaya göre kart rengi */
     .act-tone-work { border-color: #10b981; }
@@ -279,7 +281,7 @@
             <h1 class="text-sm sm:text-base font-extrabold tracking-tight leading-tight text-slate-900 dark:text-white truncate">
               Metabolik Güç &amp; Aikido
             </h1>
-            <span class="hidden sm:inline shrink-0 px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-[10px] font-mono font-bold">v2.10</span>
+            <span class="hidden sm:inline shrink-0 px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-[10px] font-mono font-bold">v2.11</span>
           </div>
           <p class="hidden sm:block text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">Kettlebell Kondisyon Koçu</p>
         </div>
@@ -1023,7 +1025,7 @@
     /* =========================================================================
        0. VERSİYON & ÖNBELLEK TEMİZLEME (YÖNLENDİRMESİZ GÜVENLİ YAPI)
        ========================================================================= */
-    const APP_VERSION = '2.10.0';
+    const APP_VERSION = '2.11.0';
     try {
       const prevVersion = localStorage.getItem('aikido_kb_app_version');
       if (prevVersion !== APP_VERSION) {
@@ -2024,16 +2026,32 @@
         svg: `
           <svg viewBox="0 0 140 120" class="w-full h-full max-h-36">
             <line x1="20" y1="108" x2="120" y2="108" stroke="currentColor" stroke-opacity="0.2" stroke-width="2" />
-            <!-- Sabit Ayaklar -->
-            <line x1="56" y1="106" x2="84" y2="106" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
-            <!-- Çömelen Gövde -->
-            <g class="anim-squat">
+            <!-- Önden görünüm. Tempo 3,2 sn: 1,2 sn iniş, altta 1 sn bekleme, 1 sn kalkış.
+                 Ayaklar yerde sabit; kalça iner, dizler dışa açılarak bükülür, gövde dik kalır. -->
+            <line x1="54" y1="106" x2="62" y2="106" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+            <line x1="78" y1="106" x2="86" y2="106" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+            <!-- Bacaklar: kalça ve diz noktaları birlikte hareket eder, ayak bileği sabit -->
+            <polyline points="65,64 63,85 60,106" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+              <animate attributeName="points" dur="3.2s" repeatCount="indefinite" calcMode="spline"
+                keyTimes="0;0.375;0.6875;1" keySplines="0.42 0 0.58 1;0 0 1 1;0.42 0 0.58 1"
+                values="65,64 63,85 60,106;65,86 51,90 60,106;65,86 51,90 60,106;65,64 63,85 60,106" />
+            </polyline>
+            <polyline points="75,64 77,85 80,106" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+              <animate attributeName="points" dur="3.2s" repeatCount="indefinite" calcMode="spline"
+                keyTimes="0;0.375;0.6875;1" keySplines="0.42 0 0.58 1;0 0 1 1;0.42 0 0.58 1"
+                values="75,64 77,85 80,106;75,86 89,90 80,106;75,86 89,90 80,106;75,64 77,85 80,106" />
+            </polyline>
+            <!-- Üst gövde dik iner: baş, gövde, kollar ve göğüsteki kettlebell birlikte -->
+            <g>
+              <animateTransform attributeName="transform" type="translate" dur="3.2s" repeatCount="indefinite" calcMode="spline"
+                keyTimes="0;0.375;0.6875;1" keySplines="0.42 0 0.58 1;0 0 1 1;0.42 0 0.58 1"
+                values="0 0;0 22;0 22;0 0" />
               <circle cx="70" cy="24" r="9" fill="#10b981" />
-              <line x1="70" y1="33" x2="70" y2="66" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
-              <polyline points="70,66 56,86 58,106" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-              <polyline points="70,66 84,86 82,106" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-              <!-- Göğüste Kettlebell -->
-              <circle cx="70" cy="46" r="8" fill="#f59e0b" />
+              <line x1="70" y1="33" x2="70" y2="64" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+              <line x1="64" y1="38" x2="65" y2="47" stroke="#10b981" stroke-width="3.5" stroke-linecap="round" />
+              <line x1="76" y1="38" x2="75" y2="47" stroke="#10b981" stroke-width="3.5" stroke-linecap="round" />
+              <circle cx="70" cy="50" r="7" fill="#f59e0b" />
+              <path d="M65 45 A5 5 0 0 1 75 45" fill="none" stroke="#f59e0b" stroke-width="2.5" />
             </g>
           </svg>
         `
@@ -2043,6 +2061,7 @@
         name: 'Tek Kol Sırt Çekişi (Single-Arm Row)',
         subtitle: 'Duruş Düzeltme & Anti-Rotasyon (20. sn El Değiştir)',
         unilateral: true,
+        switchSec: 2, // el değiştirme molası: çalışma sayacı bu kadar durur
         defaultQuickRep: 12,
         youtubeUrl: 'https://www.youtube.com/watch?v=PzvvvZmNdq0',
         youtubeChannel: 'Kraken Exercise Library',
@@ -2069,6 +2088,7 @@
         name: 'Yerde Tek Kol Göğüs İtişi (Floor Press)',
         subtitle: 'Bilek Dostu İtiş Gücü (20. sn El Değiştir)',
         unilateral: true,
+        switchSec: 2,
         defaultQuickRep: 12,
         youtubeUrl: 'https://www.youtube.com/watch?v=B340QckIfJM',
         youtubeChannel: 'Luka Hocevar',
@@ -2120,6 +2140,7 @@
         name: 'Suitcase Carry (Yerinde Diz Çekme)',
         subtitle: 'Aikido Merkez Dengesi & Kavrama (20. sn El Değiştir)',
         unilateral: true,
+        switchSec: 2,
         defaultQuickRep: 16,
         youtubeUrl: 'https://www.youtube.com/watch?v=fYgi9mk8t40',
         youtubeChannel: 'Fight Fitness',
@@ -2128,16 +2149,26 @@
         svg: `
           <svg viewBox="0 0 140 120" class="w-full h-full max-h-36">
             <line x1="20" y1="108" x2="120" y2="108" stroke="currentColor" stroke-opacity="0.2" stroke-width="2" />
-            <g class="anim-march">
-              <circle cx="70" cy="22" r="9" fill="#10b981" />
-              <line x1="70" y1="31" x2="70" y2="68" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
-              <!-- Tek Diz Yukarıda -->
-              <line x1="70" y1="68" x2="62" y2="106" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
-              <polyline points="70,68 86,68 86,90" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-              <!-- Yanda Valiz Gibi Tutulan Kettlebell -->
-              <line x1="65" y1="38" x2="50" y2="70" stroke="#10b981" stroke-width="4" stroke-linecap="round" />
-              <circle cx="50" cy="78" r="8" fill="#f59e0b" />
+            <!-- Gövde, kol ve kettlebell sabit: zıplama yok, gövde yana eğilmez -->
+            <circle cx="70" cy="22" r="9" fill="#10b981" />
+            <line x1="70" y1="31" x2="70" y2="68" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+            <!-- Arka bacak (soluk): ön bacak inince bu diz kalkar -->
+            <g class="knee-thigh knee-b" stroke-opacity="0.5">
+              <line x1="70" y1="68" x2="70" y2="87" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+              <g class="knee-shin knee-b">
+                <line x1="70" y1="87" x2="70" y2="106" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+              </g>
             </g>
+            <!-- Ön bacak: diz kalça hizasına kalkar, ayak yere iner -->
+            <g class="knee-thigh">
+              <line x1="70" y1="68" x2="70" y2="87" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+              <g class="knee-shin">
+                <line x1="70" y1="87" x2="70" y2="106" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+              </g>
+            </g>
+            <!-- Yanda valiz gibi tutulan kettlebell (kol düz, yanda) -->
+            <line x1="66" y1="38" x2="58" y2="68" stroke="#10b981" stroke-width="4" stroke-linecap="round" />
+            <circle cx="57" cy="76" r="8" fill="#f59e0b" />
           </svg>
         `
       }
@@ -2153,6 +2184,7 @@
         subtitle: 'Swing & Squat Sonrası Kalça Rahatlatma (15. sn Bacak Değiştir)',
         durationSec: 30,
         unilateral: true,
+        switchSec: 2, // bacak değiştirme molası
         youtubeUrl: 'https://www.youtube.com/results?search_query=kneeling+hip+flexor+hamstring+stretch',
         youtubeChannel: 'YouTube araması',
         startCue: 'Tek diz yerde, diğer ayak önde 90° açıda iken kalçayı hafifçe öne iterek dik durun.',
@@ -2622,7 +2654,11 @@
 
     function updateEstimatedTime() {
       const totalWorkSec = config.workSec * EXERCISES.length * config.rounds;
-      const totalRestSec = (config.restSec * (EXERCISES.length - 1) * config.rounds) + (config.roundRestSec * (config.rounds - 1));
+      // El değiştirme molaları dinlenme sayılır (turda row + press + carry = 6 sn)
+      const switchSecPerRound = EXERCISES.reduce((acc, ex) => acc + switchSecFor(ex), 0);
+      const totalRestSec = (config.restSec * (EXERCISES.length - 1) * config.rounds)
+        + (config.roundRestSec * (config.rounds - 1))
+        + (switchSecPerRound * config.rounds);
       const totalSec = totalWorkSec + totalRestSec;
       const mins = Math.round(totalSec / 60);
 
@@ -2696,7 +2732,7 @@
       state.currentExIndex = 0;
       state.currentStretchIndex = 0;
       state.stretchCompleted = false;
-      startPhase(config.workSec);
+      startPhase(config.workSec, Date.now(), switchSecFor(EXERCISES[0]));
       state.totalReps = 0;
       state.extraRounds = 0;
       state.exerciseRepsMap = {};
@@ -2724,10 +2760,42 @@
 
     /* Aşama süresi saat (Date.now) üzerinden tutulur. setInterval yalnızca ekranı yeniler;
        telefon ekranı kilitlenip sekme yavaşlasa bile süre kaymaz, geri gelince kaldığı yerden yetişir. */
-    function startPhase(seconds, baseMs = Date.now()) {
+    function startPhase(seconds, baseMs = Date.now(), switchSec = 0) {
       state.timeLeft = seconds;
       state.phaseDuration = seconds;
-      state.phaseEndsAt = baseMs + seconds * 1000;
+      // El/bacak değiştirme molası: aşamanın ortasına eklenir, çalışma süresinden yemez.
+      // İlk yarı eski uyarıyla aynı yerde biter (40 sn → 20 + mola + 20).
+      if (switchSec > 0) {
+        const firstHalf = seconds - Math.floor(seconds / 2);
+        state.phaseSwitch = {
+          start: baseMs + firstHalf * 1000,
+          end: baseMs + (firstHalf + switchSec) * 1000
+        };
+      } else {
+        state.phaseSwitch = null;
+      }
+      state.phaseEndsAt = baseMs + (seconds + Math.max(0, switchSec)) * 1000;
+      state.switchShown = null;
+    }
+
+    // Çalışma aşaması için mola süresi (yalnızca tanımlı tek taraflı hareketlerde; halo'da yok)
+    function switchSecFor(item) {
+      return item && item.unilateral && item.switchSec ? item.switchSec : 0;
+    }
+
+    // Ekranda gösterilecek kalan süre: mola sırasında sayaç ikinci yarının başında donar
+    function displayedMsLeft(now) {
+      const sw = state.phaseSwitch;
+      const msLeft = state.phaseEndsAt - now;
+      if (!sw) return msLeft;
+      if (now < sw.start) return msLeft - (sw.end - sw.start);
+      if (now < sw.end) return state.phaseEndsAt - sw.end;
+      return msLeft;
+    }
+
+    function isSwitching(now) {
+      const sw = state.phaseSwitch;
+      return Boolean(sw && now >= sw.start && now < sw.end);
     }
 
     function startTimerLoop() {
@@ -2736,10 +2804,16 @@
       state.timerInterval = setInterval(timerTick, 250);
     }
 
-    function accumulatePhaseTime(ms) {
-      const delta = Math.max(0, ms);
+    // [fromMs, toMs) aralığını süreye yazar; çalışma aşamasındaki el değiştirme molası dinlenme sayılır
+    function accumulateSpan(fromMs, toMs) {
+      const delta = Math.max(0, toMs - fromMs);
       state.elapsedMs += delta;
-      if (state.status === 'work') state.activeWorkMs += delta;
+      if (state.status === 'work') {
+        let restPart = 0;
+        const sw = state.phaseSwitch;
+        if (sw) restPart = Math.max(0, Math.min(toMs, sw.end) - Math.max(fromMs, sw.start));
+        state.activeWorkMs += delta - restPart;
+      }
       state.elapsedSeconds = Math.floor(state.elapsedMs / 1000);
       state.activeWorkSeconds = Math.floor(state.activeWorkMs / 1000);
     }
@@ -2758,19 +2832,46 @@
       // "Bir tur daha?" sorusu açılınca sayaç duraklar: döngü orada durur
       while (state.status !== 'finished' && !state.isPaused && now >= state.phaseEndsAt && guard < 200) {
         const segEnd = Math.max(cursor, state.phaseEndsAt);
-        accumulatePhaseTime(segEnd - cursor);
+        accumulateSpan(cursor, segEnd);
         cursor = segEnd;
         advancePhase(true);
         guard++;
       }
       if (state.status === 'finished' || state.isPaused) return;
-      accumulatePhaseTime(now - cursor);
+      accumulateSpan(cursor, now);
 
-      const newLeft = Math.max(0, Math.ceil((state.phaseEndsAt - now) / 1000));
+      updateSwitchUI(now);
+      const newLeft = Math.max(0, Math.ceil(displayedMsLeft(now) / 1000));
       if (newLeft === state.timeLeft) return;
       const stepped = state.timeLeft - newLeft === 1; // tek saniyelik normal ilerleme mi?
       state.timeLeft = newLeft;
       onSecondChanged(stepped);
+    }
+
+    function setHalfwayBannerText(text) {
+      document.getElementById('act-halfway-banner').innerHTML =
+        `<i class="fa-solid fa-repeat mr-1"></i> ${escapeHtml(text)}`;
+    }
+
+    // El/bacak değiştirme molası: geri sayımlı uyarı; mola başlarken ve biterken bip
+    function updateSwitchUI(now) {
+      const sw = state.phaseSwitch;
+      if (!sw) return;
+      const banner = document.getElementById('act-halfway-banner');
+      const label = state.status === 'stretch' ? 'BACAK DEĞİŞTİR' : 'EL DEĞİŞTİR';
+      if (isSwitching(now)) {
+        const left = Math.max(1, Math.ceil((sw.end - now) / 1000));
+        if (state.switchShown !== left) {
+          if (state.switchShown === null) playBeep(740, 0.25, 'sine');
+          setHalfwayBannerText(`${label} · ${left}`);
+          banner.classList.remove('hidden');
+          state.switchShown = left;
+        }
+      } else if (now >= sw.end && state.switchShown !== 'done') {
+        if (state.switchShown !== null) playBeep(960, 0.15, 'triangle'); // devam
+        banner.classList.add('hidden');
+        state.switchShown = 'done';
+      }
     }
 
     function onSecondChanged(stepped) {
@@ -2785,17 +2886,21 @@
       });
       document.getElementById('act-live-kcal').textContent = liveKcal;
 
-      // Tek taraflı hareketlerde yarı sürede yön/el değiştir uyarısı
+      // Molasız tek taraflı hareketlerde (halo) yarı sürede yön değiştir uyarısı.
+      // Molalı hareketlerin uyarısını updateSwitchUI yönetir.
       // (arka plandan dönüşte yarı süre geçilmişse uyarı sessizce gösterilir)
       let halfPoint = null;
-      if (state.status === 'work' && EXERCISES[state.currentExIndex].unilateral) {
-        halfPoint = Math.floor(config.workSec / 2);
-      } else if (state.status === 'stretch' && STRETCH_EXERCISES[state.currentStretchIndex].unilateral) {
-        halfPoint = Math.floor(STRETCH_EXERCISES[state.currentStretchIndex].durationSec / 2);
+      if (!state.phaseSwitch) {
+        if (state.status === 'work' && EXERCISES[state.currentExIndex].unilateral) {
+          halfPoint = Math.floor(config.workSec / 2);
+        } else if (state.status === 'stretch' && STRETCH_EXERCISES[state.currentStretchIndex].unilateral) {
+          halfPoint = Math.floor(STRETCH_EXERCISES[state.currentStretchIndex].durationSec / 2);
+        }
       }
       const banner = document.getElementById('act-halfway-banner');
       if (halfPoint !== null && state.timeLeft <= halfPoint && banner.classList.contains('hidden')) {
         if (stepped && state.timeLeft === halfPoint) playBeep(740, 0.25, 'sine');
+        setHalfwayBannerText('Yön / El Değiştir!');
         banner.classList.remove('hidden');
       }
 
@@ -2915,7 +3020,7 @@
         playBeep(960, 0.22, 'triangle');
         state.currentExIndex++;
         state.status = 'work';
-        startPhase(config.workSec, base);
+        startPhase(config.workSec, base, switchSecFor(EXERCISES[state.currentExIndex]));
       } else if (state.status === 'round_rest') {
         // Tur arası dinlenme bitti -> Otomatik kaydet ve yeni tura geç
         commitQuickRepIfPending();
@@ -2923,12 +3028,13 @@
         state.currentRound++;
         state.currentExIndex = 0;
         state.status = 'work';
-        startPhase(config.workSec, base);
+        startPhase(config.workSec, base, switchSecFor(EXERCISES[0]));
       } else if (state.status === 'stretch') {
         if (state.currentStretchIndex < STRETCH_EXERCISES.length - 1) {
           playBeep(760, 0.18, 'sine');
           state.currentStretchIndex++;
-          startPhase(STRETCH_EXERCISES[state.currentStretchIndex].durationSec, base);
+          const nextSt = STRETCH_EXERCISES[state.currentStretchIndex];
+          startPhase(nextSt.durationSec, base, switchSecFor(nextSt));
         } else {
           state.stretchCompleted = true;
           completeWorkout();
@@ -3099,7 +3205,14 @@
         state.pausedRemainingMs = Math.max(0, state.phaseEndsAt - now);
       } else {
         // Duraklatmada geçen süre ne aşamadan ne de toplam süreden düşülür
-        state.phaseEndsAt = now + (state.pausedRemainingMs || 0);
+        const newEnd = now + (state.pausedRemainingMs || 0);
+        if (state.phaseSwitch) {
+          // El değiştirme molası da aynı miktarda ileri kayar
+          const shift = newEnd - state.phaseEndsAt;
+          state.phaseSwitch.start += shift;
+          state.phaseSwitch.end += shift;
+        }
+        state.phaseEndsAt = newEnd;
         state.lastTickAt = now;
         state.pausedRemainingMs = null;
       }
@@ -3121,7 +3234,7 @@
     function goToStretch(base) {
       state.status = 'stretch';
       state.currentStretchIndex = 0;
-      startPhase(STRETCH_EXERCISES[0].durationSec, base);
+      startPhase(STRETCH_EXERCISES[0].durationSec, base, switchSecFor(STRETCH_EXERCISES[0]));
       showToast('Tebrikler! Şimdi 90 sn kısa kas esnetme başlıyor.');
     }
 
@@ -3184,6 +3297,16 @@
 
     function skipPhase() {
       if (state.status === 'idle' || state.status === 'finished') return;
+      // El değiştirme molası sürüyorsa "Atla" önce yalnızca molayı bitirir
+      const now = Date.now();
+      if (!state.isPaused && isSwitching(now)) {
+        timerTick(); // molaya kadar geçen süreyi yaz
+        const remaining = state.phaseSwitch.end - now;
+        state.phaseSwitch.end = now;
+        state.phaseEndsAt -= remaining;
+        updateSwitchUI(now);
+        return;
+      }
       advancePhase();
     }
 
