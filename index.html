@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>Metabolik Güç &amp; Aikido - Kettlebell Koçu (v2.9)</title>
+  <title>Metabolik Güç &amp; Aikido - Kettlebell Koçu (v2.10)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -268,46 +268,46 @@
 
   <!-- ==================== ÜST HEADER ==================== -->
   <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2">
-      <!-- Logo & Başlık -->
-      <div class="flex items-center gap-2.5">
-        <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm shrink-0">
-          <i class="fa-solid fa-yin-yang text-lg"></i>
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2">
+      <!-- Logo & Başlık (dar ekranda tek satır, sığmazsa "…") -->
+      <div class="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <i class="fa-solid fa-yin-yang text-base sm:text-lg"></i>
         </div>
-        <div>
-          <div class="flex items-center gap-1.5">
-            <h1 class="text-sm sm:text-base font-extrabold tracking-tight leading-tight text-slate-900 dark:text-white">
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <h1 class="text-sm sm:text-base font-extrabold tracking-tight leading-tight text-slate-900 dark:text-white truncate">
               Metabolik Güç &amp; Aikido
             </h1>
-            <span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-[10px] font-mono font-bold">v2.9</span>
+            <span class="hidden sm:inline shrink-0 px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-[10px] font-mono font-bold">v2.10</span>
           </div>
-          <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Kettlebell Kondisyon Koçu</p>
+          <p class="hidden sm:block text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">Kettlebell Kondisyon Koçu</p>
         </div>
       </div>
 
-      <!-- Sağ Kontroller: Aktif Kişi & Ses & Tema -->
-      <div class="flex items-center gap-1.5 sm:gap-2">
+      <!-- Sağ Kontroller: Aktif Kişi & Ses & Tema (küçülmez) -->
+      <div class="flex items-center gap-1 sm:gap-2 shrink-0">
         <!-- Aktif Profil Değiştirme Düğmesi -->
         <button id="btn-switch-profile" onclick="openProfileModal()" title="Antrenman Yapan Kişiyi Değiştir"
-          class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs font-extrabold hover:bg-emerald-100 dark:hover:bg-emerald-900/70 transition">
+          class="flex items-center gap-1.5 px-2 sm:px-2.5 h-8 sm:h-9 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs font-extrabold hover:bg-emerald-100 dark:hover:bg-emerald-900/70 transition">
           <i id="active-profile-icon" class="fa-solid fa-user-ninja"></i>
-          <span id="active-profile-name">Ben</span>
-          <i class="fa-solid fa-chevron-down text-[10px] opacity-70"></i>
+          <span id="active-profile-name" class="max-w-[4.5rem] sm:max-w-none truncate">Ben</span>
+          <i class="hidden sm:inline fa-solid fa-chevron-down text-[10px] opacity-70"></i>
         </button>
 
         <button id="sync-status-badge" type="button" onclick="openCloudPanel()" title="Aile günlüğü / bulut durumu"
-          class="flex items-center gap-1.5 px-2.5 py-1.5 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800 text-[11px] font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          class="flex items-center justify-center gap-1.5 min-w-[2rem] px-2 sm:px-2.5 h-8 sm:h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800 text-[11px] font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
           <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
           <span id="sync-label" class="hidden md:inline">Bağlanıyor...</span>
         </button>
 
         <button id="btn-sound-toggle" onclick="toggleSound()" title="Sesli Uyarılar"
-          class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
           <i id="icon-sound" class="fa-solid fa-volume-high text-sm"></i>
         </button>
 
         <button id="btn-theme-toggle" onclick="toggleTheme()" title="Tema Değiştir"
-          class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
           <i id="icon-theme" class="fa-solid fa-moon text-sm"></i>
         </button>
       </div>
@@ -316,14 +316,15 @@
     <!-- Navigasyon Sekmeleri -->
     <nav class="max-w-5xl mx-auto px-4 sm:px-6 pb-2.5 flex gap-2">
       <button id="tab-workout" onclick="switchTab('workout')"
-        class="flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-emerald-600 text-white shadow-sm">
+        class="flex-1 min-w-0 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-emerald-600 text-white shadow-sm">
         <i class="fa-solid fa-stopwatch"></i>
         <span>Antrenman</span>
       </button>
       <button id="tab-history" onclick="switchTab('history')"
-        class="flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+        class="flex-1 min-w-0 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
         <i class="fa-solid fa-book-medical"></i>
-        <span>Antrenman Günlüğü</span>
+        <span class="sm:hidden">Günlük</span>
+        <span class="hidden sm:inline">Antrenman Günlüğü</span>
         <span id="log-count-badge" class="px-1.5 py-0.5 text-[10px] rounded-full bg-slate-300 dark:bg-slate-700 text-slate-800 dark:text-slate-200">0</span>
       </button>
     </nav>
@@ -924,6 +925,31 @@
     </div>
   </div>
 
+  <!-- ==================== BİR TUR DAHA SORUSU (son turun sonunda, sayaç duraklatılmış) ==================== -->
+  <div id="extra-round-modal" class="fixed inset-0 z-[65] hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4" role="alertdialog" aria-modal="true" aria-labelledby="extra-round-title">
+    <div class="w-full max-w-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto text-xl">
+        <i class="fa-solid fa-rotate-right"></i>
+      </div>
+      <div class="space-y-1">
+        <h3 id="extra-round-title" class="text-base sm:text-lg font-black text-slate-900 dark:text-white">Bir tur daha yapmak ister misiniz?</h3>
+        <p id="extra-round-desc" class="text-xs text-slate-500 dark:text-slate-400">
+          3 tur tamamlandı. Sayaç duraklatıldı.
+        </p>
+      </div>
+      <div class="flex gap-2.5 pt-1">
+        <button onclick="declineExtraRound()"
+          class="flex-1 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-sm hover:bg-slate-200 transition">
+          Hayır, esnemeye geç
+        </button>
+        <button onclick="acceptExtraRound()"
+          class="flex-1 h-12 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-sm transition">
+          <i class="fa-solid fa-plus mr-1"></i>Evet, +1 tur
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== KETTLEBELL ENVANTERİ MODALI (aileye ortak) ==================== -->
   <div id="inventory-modal" class="fixed inset-0 z-[65] hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="inventory-title">
     <div class="w-full max-w-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-2xl space-y-4 my-auto">
@@ -997,7 +1023,7 @@
     /* =========================================================================
        0. VERSİYON & ÖNBELLEK TEMİZLEME (YÖNLENDİRMESİZ GÜVENLİ YAPI)
        ========================================================================= */
-    const APP_VERSION = '2.9.0';
+    const APP_VERSION = '2.10.0';
     try {
       const prevVersion = localStorage.getItem('aikido_kb_app_version');
       if (prevVersion !== APP_VERSION) {
@@ -1146,6 +1172,7 @@
         notes: String(item.notes || '').slice(0, 2000),
         breakdown,
         stationWeights: cleanWeightMap(item.stationWeights),
+        extraRounds: clampInt(item.extraRounds, 0, 10, 0),
         createdBy: String(item.createdBy || 'unknown').slice(0, 128)
       };
     }
@@ -2351,13 +2378,13 @@
       if (tabName === 'workout') {
         viewWorkout.classList.remove('hidden');
         viewHistory.classList.add('hidden');
-        btnWorkout.className = 'flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-emerald-600 text-white shadow-sm';
-        btnHistory.className = 'flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+        btnWorkout.className = 'flex-1 min-w-0 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-emerald-600 text-white shadow-sm';
+        btnHistory.className = 'flex-1 min-w-0 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
       } else {
         viewWorkout.classList.add('hidden');
         viewHistory.classList.remove('hidden');
-        btnHistory.className = 'flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-emerald-600 text-white shadow-sm';
-        btnWorkout.className = 'flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+        btnHistory.className = 'flex-1 min-w-0 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-emerald-600 text-white shadow-sm';
+        btnWorkout.className = 'flex-1 min-w-0 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
         renderHistory();
       }
     }
@@ -2671,6 +2698,7 @@
       state.stretchCompleted = false;
       startPhase(config.workSec);
       state.totalReps = 0;
+      state.extraRounds = 0;
       state.exerciseRepsMap = {};
       state.lastCompletedExId = null;
       state.quickRepValue = 0;
@@ -2727,14 +2755,15 @@
       // Süre, her aşamanın kendi bitiş anına kadar o aşamaya yazılır; böylece kilitli ekranda
       // geçen dinlenmeler "çalışma" sayılmaz.
       let guard = 0;
-      while (state.status !== 'finished' && now >= state.phaseEndsAt && guard < 200) {
+      // "Bir tur daha?" sorusu açılınca sayaç duraklar: döngü orada durur
+      while (state.status !== 'finished' && !state.isPaused && now >= state.phaseEndsAt && guard < 200) {
         const segEnd = Math.max(cursor, state.phaseEndsAt);
         accumulatePhaseTime(segEnd - cursor);
         cursor = segEnd;
         advancePhase(true);
         guard++;
       }
-      if (state.status === 'finished') return;
+      if (state.status === 'finished' || state.isPaused) return;
       accumulatePhaseTime(now - cursor);
 
       const newLeft = Math.max(0, Math.ceil((state.phaseEndsAt - now) / 1000));
@@ -2865,17 +2894,15 @@
         const isLastRound = state.currentRound >= config.rounds;
 
         if (isLastExercise && isLastRound) {
-          // Son istasyon tamamlandı -> Kısa & öz esneme (soğuma) akışına geç.
-          // Son istasyonun tekrar sayısı esneme boyunca girilebilir; antrenman bitince kesinleşir.
-          state.status = 'stretch';
-          state.currentStretchIndex = 0;
-          startPhase(STRETCH_EXERCISES[0].durationSec, base);
-          showToast('Tebrikler! Şimdi 90 sn kısa kas esnetme başlıyor.');
+          // Son tur bitti: sınır izin veriyorsa "Bir tur daha?" diye sor (sayaç duraklar);
+          // yanıta göre tur arası dinlenmeye ya da esnemeye geçilir.
+          if (config.rounds < maxRoundsFor(getActiveProfile())) {
+            askExtraRound();
+            return;
+          }
+          goToStretch(base);
         } else if (isLastExercise) {
-          // Tur bitti -> Tur arası dinlenmeye geç
-          state.status = 'round_rest';
-          startPhase(config.roundRestSec, base);
-          rotateMotivationQuote();
+          goToRoundRest(base);
         } else {
           // Sıradaki istasyon öncesi geçiş dinlenmesi
           state.status = 'rest';
@@ -3083,6 +3110,60 @@
       text.textContent = state.isPaused ? 'Devam Et' : 'Duraklat';
     }
 
+    /* =========================================================================
+       BİR TUR DAHA: Son turun sonunda sorulur; yanıt yalnızca bu antrenmanı etkiler
+       (profildeki tur sayısı değişmez). Üst sınır ayarlardakiyle aynı: 6, 18 yaş altı 4.
+       ========================================================================= */
+    function maxRoundsFor(prof) {
+      return youthCapFor(prof) ? 4 : 6;
+    }
+
+    function goToStretch(base) {
+      state.status = 'stretch';
+      state.currentStretchIndex = 0;
+      startPhase(STRETCH_EXERCISES[0].durationSec, base);
+      showToast('Tebrikler! Şimdi 90 sn kısa kas esnetme başlıyor.');
+    }
+
+    function goToRoundRest(base) {
+      state.status = 'round_rest';
+      startPhase(config.roundRestSec, base);
+      rotateMotivationQuote();
+    }
+
+    function askExtraRound() {
+      // Sayaç durur; soru açıkken geçen süre antrenmandan sayılmaz
+      state.isPaused = true;
+      document.getElementById('extra-round-desc').textContent =
+        `${config.rounds} tur tamamlandı${state.extraRounds ? ` (+${state.extraRounds} ekstra)` : ''}. Sayaç duraklatıldı.`;
+      document.getElementById('extra-round-modal').classList.remove('hidden');
+      playBeep(880, 0.25, 'triangle');
+    }
+
+    function resumeAfterExtraPrompt() {
+      document.getElementById('extra-round-modal').classList.add('hidden');
+      state.isPaused = false;
+      state.lastTickAt = Date.now();
+      state.pausedRemainingMs = null;
+      document.getElementById('icon-pause').className = 'fa-solid fa-pause';
+      document.getElementById('text-pause').textContent = 'Duraklat';
+    }
+
+    function acceptExtraRound() {
+      config.rounds += 1;          // yalnızca bu antrenman; bitince profildeki değere dönülür
+      state.extraRounds += 1;
+      goToRoundRest(Date.now());
+      resumeAfterExtraPrompt();
+      updateActiveScreenUI();
+      showToast(`Harika! Tur ${config.rounds} geliyor.`);
+    }
+
+    function declineExtraRound() {
+      goToStretch(Date.now());
+      resumeAfterExtraPrompt();
+      updateActiveScreenUI();
+    }
+
     function pauseIfRunningForVideo() {
       if ((state.status === 'work' || state.status === 'rest' || state.status === 'round_rest' || state.status === 'stretch') && !state.isPaused) {
         togglePause();
@@ -3148,7 +3229,8 @@
       window.scrollTo(0, 0);
 
       document.getElementById('sum-profile-badge').innerHTML = `<i class="fa-solid ${escapeHtml(prof.icon || 'fa-user')}"></i> Sporcu: ${escapeHtml(prof.name)}`;
-      document.getElementById('sum-rounds').textContent = `${state.currentRound} / ${config.rounds}`;
+      document.getElementById('sum-rounds').textContent =
+        `${state.currentRound} / ${config.rounds}${state.extraRounds ? ` (+${state.extraRounds})` : ''}`;
       document.getElementById('sum-reps').textContent = state.totalReps;
       document.getElementById('sum-weight').textContent = weightsLabel(state.sessionWeights) || `${config.weightKg} kg`;
 
@@ -3290,7 +3372,8 @@
         profileId: prof.id,
         profileName: prof.name,
         date: new Date().toLocaleDateString('tr-TR', { day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
-        roundsCompleted: `${state.currentRound}/${config.rounds}`,
+        roundsCompleted: `${state.currentRound}/${config.rounds}${state.extraRounds ? ` (+${state.extraRounds})` : ''}`,
+        extraRounds: state.extraRounds || 0,
         weightKg: Math.round(averageKg(state.sessionWeights)), // eski kayıtlarla uyum: ortalama
         stationWeights: { ...(state.sessionWeights || {}) },
         bodyWeightKg: config.bodyWeightKg,
@@ -3305,6 +3388,14 @@
         breakdown: { ...state.exerciseRepsMap },
         createdBy: currentUser?.uid || 'local'
       };
+
+      // Üst üste iki antrenmanda ekstra tur yapıldıysa tur sayısını kalıcı artırmayı öner
+      const prevLog = cachedLogs.find(l => (l.profileId || 'me') === prof.id);
+      if (newEntry.extraRounds > 0 && prevLog && prevLog.extraRounds > 0) {
+        // Sayı şimdi hesaplanır: bildirim gösterilirken ayarlar profildeki değere dönmüş olur
+        const suggestedRounds = config.rounds - newEntry.extraRounds + 1;
+        setTimeout(() => showToast(`Üst üste iki antrenmanda ekstra tur yaptınız. Ayarlardan tur sayısını artırmayı düşünebilirsiniz (ör. ${suggestedRounds} tur).`), 2600);
+      }
 
       if (!isCloud()) {
         cachedLogs.unshift(newEntry);
@@ -3726,6 +3817,8 @@
       toggleFeelTag,
       saveWorkoutLog,
       resetToSetup,
+      acceptExtraRound,
+      declineExtraRound,
       toggleCuePanel,
       openInventoryModal,
       closeInventoryModal,
