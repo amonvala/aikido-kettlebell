@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>Metabolik Güç &amp; Aikido - Kettlebell Koçu (v2.8)</title>
+  <title>Metabolik Güç &amp; Aikido - Kettlebell Koçu (v2.9)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -279,7 +279,7 @@
             <h1 class="text-sm sm:text-base font-extrabold tracking-tight leading-tight text-slate-900 dark:text-white">
               Metabolik Güç &amp; Aikido
             </h1>
-            <span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-[10px] font-mono font-bold">v2.8</span>
+            <span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-[10px] font-mono font-bold">v2.9</span>
           </div>
           <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Kettlebell Kondisyon Koçu</p>
         </div>
@@ -390,6 +390,16 @@
             </div>
           </div>
 
+          <!-- Kettlebell envanteri (aileye ortak) -->
+          <button type="button" id="inventory-row" onclick="openInventoryModal()"
+            class="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 text-left hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i class="fa-solid fa-dumbbell text-emerald-600 dark:text-emerald-400"></i>
+            <span class="flex-1 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+              Kettlebell'lerim: <strong id="inventory-row-text" class="font-extrabold">henüz seçilmedi</strong>
+            </span>
+            <i class="fa-solid fa-pen text-[11px] text-slate-400"></i>
+          </button>
+
           <!-- Ayar Grid -->
           <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4">
             <!-- Tur Sayısı -->
@@ -434,7 +444,7 @@
 
             <!-- Kettlebell Ağırlığı (kg) -->
             <div class="col-span-2 sm:col-span-1 bg-emerald-50/70 dark:bg-emerald-950/30 p-3.5 rounded-xl border border-emerald-200 dark:border-emerald-800/70">
-              <label class="block text-[10px] font-bold uppercase tracking-wide whitespace-nowrap text-emerald-700 dark:text-emerald-400 mb-1.5">Kettlebell (kg)</label>
+              <label class="block text-[10px] font-bold uppercase tracking-wide whitespace-nowrap text-emerald-700 dark:text-emerald-400 mb-1.5" title="Hareket ağırlıkları bu temelden hesaplanır; envanterdeki en uygun kettlebell seçilir">Temel KB (kg)</label>
               <div class="flex items-center justify-between gap-1">
                 <button onclick="adjustSetting('weightKg', -2)" class="w-8 h-8 rounded-lg bg-white dark:bg-slate-800 border border-emerald-200 dark:border-emerald-700 font-bold hover:bg-emerald-100 active:scale-95 transition">-</button>
                 <span id="cfg-weightKg" class="text-lg font-extrabold tabular-nums text-emerald-700 dark:text-emerald-400">12</span>
@@ -514,6 +524,15 @@
             <p id="act-ex-subtitle" class="text-[11px] sm:text-xs font-semibold text-emerald-600 dark:text-emerald-400 truncate">
               Kalça Patlayıcılığı &amp; Yağ Yakımı
             </p>
+            <!-- Bu hareketin ağırlığı; dinlenmede ağırlık değişecekse "8 kg → 16 kg" -->
+            <div class="mt-1 flex items-center justify-center gap-1.5 act-weight-line">
+              <span id="act-ex-weight" class="hidden px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-extrabold">
+                <i class="fa-solid fa-dumbbell mr-1"></i><span id="act-ex-weight-text">16 kg</span>
+              </span>
+              <span id="act-weight-change" class="hidden px-2.5 py-0.5 rounded-full border-2 border-blue-400 bg-blue-50 dark:bg-blue-950/50 text-blue-800 dark:text-blue-200 text-xs font-extrabold">
+                <i class="fa-solid fa-right-left mr-1"></i><span id="act-weight-change-text">8 kg → 16 kg</span>
+              </span>
+            </div>
           </div>
 
           <!-- Orta bölüm: sayaç + hareket animasyonu (kalan yüksekliği bu bölüm alır) -->
@@ -905,6 +924,50 @@
     </div>
   </div>
 
+  <!-- ==================== KETTLEBELL ENVANTERİ MODALI (aileye ortak) ==================== -->
+  <div id="inventory-modal" class="fixed inset-0 z-[65] hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="inventory-title">
+    <div class="w-full max-w-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-2xl space-y-4 my-auto">
+      <div class="text-center space-y-1">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto text-xl">
+          <i class="fa-solid fa-dumbbell"></i>
+        </div>
+        <h3 id="inventory-title" class="text-base sm:text-lg font-black text-slate-900 dark:text-white">Elinizde hangi kettlebell'ler var?</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Aile için ortak liste. Her harekete bu listeden en uygun ağırlık önerilir.</p>
+      </div>
+      <div id="inventory-chips" class="grid grid-cols-4 gap-2">
+        <!-- JS ile doldurulacak -->
+      </div>
+      <div class="flex gap-2">
+        <input type="number" id="inventory-custom" min="1" max="64" step="0.5" placeholder="Diğer (kg)"
+          class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        <button type="button" onclick="addCustomInventoryWeight()"
+          class="px-4 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-700 dark:text-slate-200">Ekle</button>
+      </div>
+      <p class="text-xs text-slate-500 dark:text-slate-400">Seçili: <strong id="inventory-selected-text" class="text-slate-800 dark:text-slate-100">-</strong></p>
+      <div class="flex gap-2.5">
+        <button type="button" onclick="closeInventoryModal()"
+          class="flex-1 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-sm">Vazgeç</button>
+        <button type="button" onclick="saveInventoryModal()"
+          class="flex-1 h-12 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm"><i class="fa-solid fa-check mr-1.5"></i>Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== İSTASYON AĞIRLIĞI SEÇİM MODALI ==================== -->
+  <div id="station-weight-modal" class="fixed inset-0 z-[65] hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="station-weight-title">
+    <div class="w-full max-w-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-2xl space-y-4">
+      <div class="space-y-1">
+        <h3 id="station-weight-title" class="text-base font-black text-slate-900 dark:text-white">Swing ağırlığı</h3>
+        <p id="station-weight-desc" class="text-xs text-slate-500 dark:text-slate-400">İdeal ~16 kg</p>
+      </div>
+      <div id="station-weight-options" class="grid grid-cols-3 gap-2">
+        <!-- JS ile doldurulacak -->
+      </div>
+      <button type="button" onclick="closeStationWeightModal()"
+        class="w-full h-11 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-sm">Kapat</button>
+    </div>
+  </div>
+
   <!-- Bildirim Toast Mesajı -->
   <div id="toast-msg" class="fixed top-3 left-1/2 pointer-events-none -translate-x-1/2 z-[70] hidden max-w-[90vw] text-center px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-emerald-600 text-white text-xs sm:text-sm font-bold shadow-xl transition-all">
     Kaydedildi!
@@ -934,7 +997,7 @@
     /* =========================================================================
        0. VERSİYON & ÖNBELLEK TEMİZLEME (YÖNLENDİRMESİZ GÜVENLİ YAPI)
        ========================================================================= */
-    const APP_VERSION = '2.8.0';
+    const APP_VERSION = '2.9.0';
     try {
       const prevVersion = localStorage.getItem('aikido_kb_app_version');
       if (prevVersion !== APP_VERSION) {
@@ -1040,6 +1103,18 @@
       return Math.min(max, Math.max(min, n));
     }
 
+    // { hareketId: kg } eşlemesini doğrular (kayıtlarda ve profillerde)
+    function cleanWeightMap(src) {
+      const out = {};
+      if (src && typeof src === 'object') {
+        Object.keys(src).forEach(k => {
+          const kg = Math.round(Number(src[k]) * 2) / 2;
+          if (/^[a-z_]+$/.test(k) && Number.isFinite(kg) && kg > 0 && kg <= 64) out[k] = kg;
+        });
+      }
+      return out;
+    }
+
     // İçe aktarılan / buluttan gelen kaydı beklenen biçime zorlar; geçersizse null döner
     function sanitizeLogEntry(item) {
       if (!item || typeof item !== 'object') return null;
@@ -1070,6 +1145,7 @@
         tags: Array.isArray(item.tags) ? item.tags.slice(0, 20).map(t => String(t).slice(0, 40)) : [],
         notes: String(item.notes || '').slice(0, 2000),
         breakdown,
+        stationWeights: cleanWeightMap(item.stationWeights),
         createdBy: String(item.createdBy || 'unknown').slice(0, 128)
       };
     }
@@ -1269,7 +1345,8 @@
         bodyWeightKg: clampInt(p.bodyWeightKg, 25, 180, 70),
         weightKg: clampInt(p.weightKg, 2, 32, 8),
         defaultParams: cleanParams(p.defaultParams),
-        currentParams: cleanParams(p.currentParams)
+        currentParams: cleanParams(p.currentParams),
+        stationWeights: cleanWeightMap(p.stationWeights)
       };
     }
 
@@ -1343,8 +1420,7 @@
         }
       }
 
-      updateEstimatedTime();
-      syncResetDefaultsButton();
+      refreshWeightsUI(); // envanter satırı, istasyon ağırlıkları, süre/kalori
       updateLogBadge();
     }
 
@@ -1639,11 +1715,13 @@
       currentUser = user || null;
       if (unsubscribeLogs) { unsubscribeLogs(); unsubscribeLogs = null; }
       if (unsubscribeProfiles) { unsubscribeProfiles(); unsubscribeProfiles = null; }
+      if (unsubscribeInventory) { unsubscribeInventory(); unsubscribeInventory = null; }
 
       if (currentUser) {
         updateSyncStatus(true, 'Aile Bulutu');
         subscribeToSharedLogs();
         subscribeToProfiles();
+        subscribeToInventory();
       } else {
         // Çıkış yapıldı / hiç girilmedi: bu cihazdaki yerel kayıtlara dön
         updateSyncStatus(false, 'Giriş Yapılmadı');
@@ -2187,8 +2265,7 @@
         if (key === 'bodyWeightKg') prof.bodyWeightKg = config[key];
         persistProfile(prof);
       }
-      updateEstimatedTime();
-      syncResetDefaultsButton();
+      refreshWeightsUI(); // temel ağırlık değişince istasyon ağırlıkları yeniden seçilir
     }
 
     function syncResetDefaultsButton() {
@@ -2199,7 +2276,8 @@
         ? { ...prof.defaultParams }
         : { rounds: 3, workSec: 40, restSec: 20, roundRestSec: 90, weightKg: 12 };
 
-      const isDefault = Object.keys(targetDefaults).every(k => config[k] === targetDefaults[k]);
+      const hasOverrides = Boolean(prof && prof.stationWeights && Object.keys(prof.stationWeights).length);
+      const isDefault = !hasOverrides && Object.keys(targetDefaults).every(k => config[k] === targetDefaults[k]);
       btn.disabled = isDefault;
       if (!isDefault) {
         btn.classList.remove('text-slate-500', 'dark:text-slate-400');
@@ -2225,6 +2303,7 @@
       if (prof) {
         prof.currentParams = { ...targetDefaults };
         prof.weightKg = targetDefaults.weightKg;
+        prof.stationWeights = {}; // elle seçilen istasyon ağırlıkları da otomatiğe döner
         persistProfile(prof);
       }
 
@@ -2233,8 +2312,7 @@
         if (el) el.textContent = config[key];
       });
 
-      updateEstimatedTime();
-      syncResetDefaultsButton();
+      refreshWeightsUI();
 
       const labelEl = document.getElementById('btn-reset-defaults-text');
       if (labelEl) {
@@ -2284,28 +2362,262 @@
       }
     }
 
+    /* =========================================================================
+       KETTLEBELL ENVANTERİ & HAREKET BAŞINA AĞIRLIK
+       Envanter aileye ortaktır (evdeki kettlebell'ler). Her hareketin hedefi
+       "temel ağırlık × hareket katsayısı"dır; envanterden hedefe en yakın, hedefi en
+       fazla %15 aşan kettlebell seçilir (hiçbiri uymazsa en hafifi). Kişi rozetten
+       elle başka ağırlık seçebilir (profil.stationWeights).
+       ========================================================================= */
+    const INVENTORY_KEY = 'aikido_kb_inventory';
+    const INVENTORY_PRESETS = [2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 28, 32];
+    const LOAD_FACTORS = { swing: 1.3, squat: 1.3, row: 1.3, floor_press: 0.8, halo: 0.6, suitcase_carry: 1.3 };
+
+    function cleanInventory(list) {
+      if (!Array.isArray(list)) return null;
+      return [...new Set(list
+        .map(Number)
+        .filter(n => Number.isFinite(n) && n > 0 && n <= 64)
+        .map(n => Math.round(n * 2) / 2))]
+        .sort((a, b) => a - b);
+    }
+
+    function loadLocalInventory() {
+      try {
+        const raw = localStorage.getItem(INVENTORY_KEY);
+        return raw ? cleanInventory(JSON.parse(raw)) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // null = hiç sorulmadı; [] = boş bırakıldı
+    let inventory = loadLocalInventory();
+    let unsubscribeInventory = null;
+
+    function setInventory(list, fromCloud = false) {
+      inventory = cleanInventory(list) || [];
+      try { localStorage.setItem(INVENTORY_KEY, JSON.stringify(inventory)); } catch (e) {}
+      if (!fromCloud && isCloud()) {
+        cloudWrite(fb.setDoc(fb.doc(db, 'settings', 'inventory'), { weights: inventory }), 'Envanter buluta kaydedilemedi.');
+      }
+      refreshWeightsUI();
+    }
+
+    // Bulut: envanter tüm cihazlarda ortak. Okuma hatası (ör. kural henüz yok) yerel listeyi bozmaz.
+    function subscribeToInventory() {
+      if (!isCloud()) return;
+      unsubscribeInventory = fb.onSnapshot(
+        fb.doc(db, 'settings', 'inventory'),
+        { includeMetadataChanges: true },
+        (snap) => {
+          if (snap.exists()) {
+            const weights = cleanInventory(snap.data().weights);
+            if (weights && JSON.stringify(weights) !== JSON.stringify(inventory)) setInventory(weights, true);
+          } else if (!snap.metadata.fromCache && inventory && inventory.length > 0) {
+            // Bulutta henüz yok: bu cihazdaki listeyi bir kez yükle
+            cloudWrite(fb.setDoc(fb.doc(db, 'settings', 'inventory'), { weights: inventory }), 'Envanter buluta kaydedilemedi.');
+          }
+        },
+        (error) => console.error('Envanter okuma hatası:', error)
+      );
+    }
+
+    function youthCapFor(prof) {
+      if (prof && prof.age && prof.age < 18) return prof.age < 15 ? 6 : 8;
+      return null;
+    }
+
+    // Hedefe en yakın, hedefi en fazla %15 aşan ağırlık; hiçbiri uymazsa en hafifi
+    function pickWeight(list, target) {
+      const ok = list.filter(w => w <= target * 1.15);
+      if (ok.length === 0) return list[0];
+      return ok.reduce((best, w) => Math.abs(w - target) < Math.abs(best - target) ? w : best, ok[0]);
+    }
+
+    function stationWeightInfo(ex, prof = getActiveProfile()) {
+      const cap = youthCapFor(prof);
+      let target = config.weightKg * (LOAD_FACTORS[ex.id] || 1);
+      if (cap) target = Math.min(target, cap);
+      const idealText = `${Math.round(target)} kg`;
+
+      if (!inventory || inventory.length === 0) {
+        // Envanter yoksa eski davranış: tüm hareketler temel ağırlıkla
+        return { kg: config.weightKg, target, auto: true, autoKg: config.weightKg, hint: null, usable: [] };
+      }
+      const usable = cap ? inventory.filter(w => w <= cap) : inventory.slice();
+      if (usable.length === 0) {
+        return { kg: inventory[0], target, auto: true, autoKg: inventory[0], usable,
+          hint: `Envanterde ${prof.name} için uygun (en fazla ${cap} kg) kettlebell yok.`, warn: true };
+      }
+      const autoKg = pickWeight(usable, target);
+      const override = prof && prof.stationWeights ? prof.stationWeights[ex.id] : null;
+      const useOverride = override && usable.includes(override);
+      const kg = useOverride ? override : autoKg;
+      let hint = null;
+      if (Math.abs(autoKg - target) / target > 0.25) {
+        hint = autoKg < target
+          ? `İdeal ~${idealText}; envanterinizde yok.`
+          : `İdeal ~${idealText}; envanterdeki en hafif ağırlık kullanılıyor.`;
+      }
+      return { kg, target, auto: !useOverride, autoKg, hint, usable };
+    }
+
+    function currentStationWeights() {
+      const map = {};
+      EXERCISES.forEach(ex => { map[ex.id] = stationWeightInfo(ex).kg; });
+      return map;
+    }
+
+    function averageKg(map) {
+      const vals = Object.values(map || {}).map(Number).filter(n => n > 0);
+      return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : config.weightKg;
+    }
+
+    function weightsLabel(map) {
+      const vals = [...new Set(Object.values(map || {}).map(Number).filter(n => n > 0))].sort((a, b) => a - b);
+      return vals.length ? `${vals.join('/')} kg` : '';
+    }
+
+    function renderInventoryRow() {
+      const el = document.getElementById('inventory-row-text');
+      if (!el) return;
+      el.textContent = inventory && inventory.length ? inventory.map(w => `${w}`).join(' · ') + ' kg' : 'henüz seçilmedi';
+    }
+
+    function refreshWeightsUI() {
+      renderInventoryRow();
+      renderSetupExercises();
+      updateEstimatedTime();
+      syncResetDefaultsButton();
+    }
+
+    /* ---- Envanter penceresi ---- */
+    let inventoryDraft = [];
+    let startAfterInventory = false;
+
+    function openInventoryModal(thenStart = false) {
+      startAfterInventory = thenStart;
+      inventoryDraft = inventory ? inventory.slice() : [];
+      renderInventoryChips();
+      document.getElementById('inventory-custom').value = '';
+      document.getElementById('inventory-modal').classList.remove('hidden');
+    }
+
+    function closeInventoryModal() {
+      startAfterInventory = false;
+      document.getElementById('inventory-modal').classList.add('hidden');
+    }
+
+    function renderInventoryChips() {
+      const all = [...new Set([...INVENTORY_PRESETS, ...inventoryDraft])].sort((a, b) => a - b);
+      document.getElementById('inventory-chips').innerHTML = all.map(w => {
+        const on = inventoryDraft.includes(w);
+        return `<button type="button" onclick="toggleInventoryWeight(${w})"
+          class="py-2 rounded-xl border text-sm font-extrabold transition ${on
+            ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 ring-1 ring-emerald-500'
+            : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300'}">${w}</button>`;
+      }).join('');
+      document.getElementById('inventory-selected-text').textContent =
+        inventoryDraft.length ? inventoryDraft.slice().sort((a, b) => a - b).join(', ') + ' kg' : '-';
+    }
+
+    function toggleInventoryWeight(w) {
+      const i = inventoryDraft.indexOf(w);
+      if (i === -1) inventoryDraft.push(w); else inventoryDraft.splice(i, 1);
+      renderInventoryChips();
+    }
+
+    function addCustomInventoryWeight() {
+      const input = document.getElementById('inventory-custom');
+      const val = Math.round(Number(input.value) * 2) / 2;
+      if (!Number.isFinite(val) || val <= 0 || val > 64) {
+        showToast('1 ile 64 kg arasında bir ağırlık girin.');
+        return;
+      }
+      if (!inventoryDraft.includes(val)) inventoryDraft.push(val);
+      input.value = '';
+      renderInventoryChips();
+    }
+
+    function saveInventoryModal() {
+      if (inventoryDraft.length === 0) {
+        showToast('En az bir kettlebell seçin.');
+        return;
+      }
+      const thenStart = startAfterInventory;
+      setInventory(inventoryDraft);
+      closeInventoryModal();
+      showToast(`Kettlebell'lerim: ${inventory.join(', ')} kg`);
+      if (thenStart) startWorkout();
+    }
+
+    /* ---- İstasyon ağırlığı seçimi (rozete dokununca) ---- */
+    let stationWeightExId = null;
+
+    function openStationWeightModal(exId) {
+      const ex = EXERCISES.find(e => e.id === exId);
+      if (!ex) return;
+      if (!inventory || inventory.length === 0) {
+        openInventoryModal();
+        return;
+      }
+      stationWeightExId = exId;
+      const info = stationWeightInfo(ex);
+      document.getElementById('station-weight-title').textContent = `${ex.name.split('(')[0].trim()} ağırlığı`;
+      document.getElementById('station-weight-desc').textContent =
+        `İdeal ~${Math.round(info.target)} kg. Önerilen: ${info.autoKg} kg.`;
+      const activeCls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 ring-1 ring-emerald-500';
+      const idleCls = 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+      const autoBtn = `<button type="button" onclick="setStationWeight(null)"
+        class="col-span-3 py-2.5 rounded-xl border text-sm font-extrabold ${info.auto ? activeCls : idleCls}">Otomatik (${info.autoKg} kg)</button>`;
+      const weightBtns = info.usable.map(w => `<button type="button" onclick="setStationWeight(${w})"
+        class="py-2.5 rounded-xl border text-sm font-extrabold ${!info.auto && info.kg === w ? activeCls : idleCls}">${w} kg</button>`).join('');
+      document.getElementById('station-weight-options').innerHTML = autoBtn + weightBtns;
+      document.getElementById('station-weight-modal').classList.remove('hidden');
+    }
+
+    function closeStationWeightModal() {
+      stationWeightExId = null;
+      document.getElementById('station-weight-modal').classList.add('hidden');
+    }
+
+    function setStationWeight(kg) {
+      const prof = getActiveProfile();
+      if (!prof || !stationWeightExId) return;
+      const map = { ...(prof.stationWeights || {}) };
+      if (kg === null) delete map[stationWeightExId]; else map[stationWeightExId] = kg;
+      prof.stationWeights = map;
+      persistProfile(prof);
+      closeStationWeightModal();
+      refreshWeightsUI();
+    }
+
     function updateEstimatedTime() {
       const totalWorkSec = config.workSec * EXERCISES.length * config.rounds;
       const totalRestSec = (config.restSec * (EXERCISES.length - 1) * config.rounds) + (config.roundRestSec * (config.rounds - 1));
       const totalSec = totalWorkSec + totalRestSec;
       const mins = Math.round(totalSec / 60);
 
+      const weights = currentStationWeights();
       const estKcal = calculateCalories({
         bodyWeightKg: config.bodyWeightKg,
-        kettlebellKg: config.weightKg,
+        kettlebellKg: averageKg(weights),
         activeSeconds: totalWorkSec,
         restSeconds: totalRestSec,
         rpe: 7
       });
 
       document.getElementById('est-total-time').textContent = `~${mins} Dakika`;
-      document.getElementById('est-weight-info').textContent = `${config.weightKg} kg KB`;
+      document.getElementById('est-weight-info').textContent = `${weightsLabel(weights)} KB`;
       document.getElementById('est-total-kcal').textContent = `~${estKcal} kcal`;
     }
 
     function renderSetupExercises() {
       const container = document.getElementById('setup-exercise-list');
-      container.innerHTML = EXERCISES.map((ex, idx) => `
+      container.innerHTML = EXERCISES.map((ex, idx) => {
+        const w = stationWeightInfo(ex);
+        return `
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 flex items-start gap-3 shadow-sm">
           <div class="w-14 h-14 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 shrink-0 p-1">
             ${ex.svg}
@@ -2313,9 +2625,16 @@
           <div class="min-w-0 flex-1">
             <div class="flex items-center gap-1.5">
               <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">#${idx + 1}</span>
-              <h4 class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white truncate">${ex.name}</h4>
+              <h4 class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white truncate flex-1">${ex.name}</h4>
+              <button type="button" onclick="openStationWeightModal('${ex.id}')" title="Bu hareketin ağırlığını değiştir"
+                class="shrink-0 px-2.5 py-1 rounded-full text-xs font-extrabold transition ${w.auto
+                  ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300'
+                  : 'bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300'}">
+                <i class="fa-solid fa-dumbbell mr-1"></i>${escapeHtml(w.kg)} kg${w.auto ? '' : ' ✎'}
+              </button>
             </div>
             <p class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">${ex.subtitle}</p>
+            ${w.hint ? `<p class="mt-1 text-[11px] font-semibold ${w.warn ? 'text-rose-600 dark:text-rose-400' : 'text-amber-700 dark:text-amber-400'}"><i class="fa-solid fa-circle-info mr-1"></i>${escapeHtml(w.hint)}</p>` : ''}
             <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">${ex.muscleTarget}</p>
             <div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
               <a href="${ex.youtubeUrl}" target="_blank" rel="noopener noreferrer"
@@ -2328,13 +2647,21 @@
             </div>
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     /* =========================================================================
        6. ANTRENMAN AKIŞ MOTORU & İSTASYON SONU HIZLI TEKRAR GİRİŞİ
        ========================================================================= */
     function startWorkout() {
+      // Envanter hiç sorulmadıysa önce sor; kaydedince antrenman kendiliğinden başlar
+      if (inventory === null) {
+        openInventoryModal(true);
+        return;
+      }
+      // Bu antrenmanın ağırlıkları başta sabitlenir (yolda ayar değişse de kayıt tutarlı kalır)
+      state.sessionWeights = currentStationWeights();
       playBeep(880, 0.2, 'triangle');
       state.status = 'work';
       state.isPaused = false;
@@ -2422,7 +2749,7 @@
       const restSecs = Math.max(0, state.elapsedSeconds - state.activeWorkSeconds);
       const liveKcal = calculateCalories({
         bodyWeightKg: config.bodyWeightKg,
-        kettlebellKg: config.weightKg,
+        kettlebellKg: averageKg(state.sessionWeights),
         activeSeconds: state.activeWorkSeconds,
         restSeconds: restSecs,
         rpe: 7
@@ -2622,6 +2949,7 @@
       if (state.status === 'work') {
         const ex = EXERCISES[state.currentExIndex];
         setCardTone(card, 'work');
+        setActWeight(sessionKg(ex.id), null);
         document.getElementById('act-est-reps').textContent = estimateReps(ex);
         badge.className = 'inline-block px-3 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
         badge.textContent = 'ÇALIŞMA ZAMANI';
@@ -2644,6 +2972,7 @@
       } else if (state.status === 'stretch') {
         const st = STRETCH_EXERCISES[state.currentStretchIndex];
         setCardTone(card, 'stretch');
+        setActWeight(null, null);
         badge.className = 'inline-block px-3 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300';
         badge.textContent = 'SOĞUMA & KAS ESNETME';
         document.getElementById('act-station-text').textContent = `Esneme ${state.currentStretchIndex + 1} / ${STRETCH_EXERCISES.length}`;
@@ -2669,6 +2998,9 @@
         const nextEx = EXERCISES[nextExIndex];
 
         setCardTone(card, 'rest');
+        // Biten istasyonun ağırlığından sıradakine geçiş: değişiyorsa "8 kg → 16 kg" gösterilir
+        const prevIndex = state.status === 'round_rest' ? EXERCISES.length - 1 : state.currentExIndex;
+        setActWeight(sessionKg(nextEx.id), sessionKg(EXERCISES[prevIndex].id));
         badge.className = 'inline-block px-3 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300';
         badge.textContent = state.status === 'round_rest' ? 'TUR ARASI DİNLENME' : 'GEÇİŞ & NEFES DİNLENMESİ';
         document.getElementById('act-station-text').textContent = state.status === 'round_rest'
@@ -2692,6 +3024,23 @@
           quickRepPanel.classList.remove('hidden');
         }
       }
+    }
+
+    // Antrenmanda bir istasyonun ağırlığı (başta sabitlenen değerler)
+    function sessionKg(exId) {
+      const map = state.sessionWeights || currentStationWeights();
+      return map[exId] || null;
+    }
+
+    // Hareket adının altındaki ağırlık rozeti; ağırlık değişecekse değişim kutusu
+    function setActWeight(kg, prevKg) {
+      const badgeEl = document.getElementById('act-ex-weight');
+      const changeEl = document.getElementById('act-weight-change');
+      const changes = kg && prevKg && kg !== prevKg;
+      badgeEl.classList.toggle('hidden', !kg || changes);
+      changeEl.classList.toggle('hidden', !changes);
+      if (kg) document.getElementById('act-ex-weight-text').textContent = `${kg} kg`;
+      if (changes) document.getElementById('act-weight-change-text').textContent = `${prevKg} kg → ${kg} kg`;
     }
 
     // Kart kenar rengini aşamaya göre değiştirir (yerleşim sınıflarına dokunmadan)
@@ -2801,7 +3150,7 @@
       document.getElementById('sum-profile-badge').innerHTML = `<i class="fa-solid ${escapeHtml(prof.icon || 'fa-user')}"></i> Sporcu: ${escapeHtml(prof.name)}`;
       document.getElementById('sum-rounds').textContent = `${state.currentRound} / ${config.rounds}`;
       document.getElementById('sum-reps').textContent = state.totalReps;
-      document.getElementById('sum-weight').textContent = `${config.weightKg} kg`;
+      document.getElementById('sum-weight').textContent = weightsLabel(state.sessionWeights) || `${config.weightKg} kg`;
 
       const mins = Math.max(1, Math.round(state.elapsedSeconds / 60));
       document.getElementById('sum-duration').textContent = `${mins} dk`;
@@ -2816,7 +3165,7 @@
         breakdownEl.innerHTML = EXERCISES.map(ex => `
           <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700/70">
             <span class="font-semibold text-slate-700 dark:text-slate-300 truncate pr-2">${ex.name.split('(')[0].trim()}</span>
-            <span class="font-extrabold text-blue-600 dark:text-blue-400 shrink-0">${state.exerciseRepsMap[ex.id] || 0} tekrar</span>
+            <span class="font-extrabold text-blue-600 dark:text-blue-400 shrink-0">${sessionKg(ex.id) ? `${sessionKg(ex.id)} kg · ` : ''}${state.exerciseRepsMap[ex.id] || 0} tekrar</span>
           </div>
         `).join('');
       }
@@ -2830,7 +3179,7 @@
       const rpeVal = Number(document.getElementById('log-rpe').value) || 7;
       const estKcal = calculateCalories({
         bodyWeightKg: config.bodyWeightKg,
-        kettlebellKg: config.weightKg,
+        kettlebellKg: averageKg(state.sessionWeights),
         activeSeconds: state.activeWorkSeconds,
         restSeconds: restSecs,
         rpe: rpeVal
@@ -2942,7 +3291,8 @@
         profileName: prof.name,
         date: new Date().toLocaleDateString('tr-TR', { day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
         roundsCompleted: `${state.currentRound}/${config.rounds}`,
-        weightKg: config.weightKg,
+        weightKg: Math.round(averageKg(state.sessionWeights)), // eski kayıtlarla uyum: ortalama
+        stationWeights: { ...(state.sessionWeights || {}) },
         bodyWeightKg: config.bodyWeightKg,
         caloriesKcal: burnedCalories,
         totalReps: state.totalReps,
@@ -3192,7 +3542,7 @@
                   <i class="fa-solid fa-fire-flame-curved mr-1"></i>${log.caloriesKcal || 0} kcal
                 </span>
                 <span class="px-2.5 py-0.5 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold">
-                  ${log.weightKg} kg KB
+                  ${escapeHtml(weightsLabel(log.stationWeights) || `${log.weightKg} kg`)} KB
                 </span>
                 <span class="px-2.5 py-0.5 rounded-lg bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 text-xs font-extrabold">
                   ${log.totalReps} Tekrar
@@ -3258,13 +3608,14 @@
         mimeType = 'application/json';
         filename += '.json';
       } else {
-        const headers = ['Kisi', 'Tarih', 'Tur', 'Vucut_Agirligi_kg', 'Kettlebell_kg', 'Kalori_kcal', 'Toplam_Tekrar', 'Sure_dk', 'RPE', 'Form_Puani', 'Esneme', 'Hissiyat', 'Not'];
+        const headers = ['Kisi', 'Tarih', 'Tur', 'Vucut_Agirligi_kg', 'Kettlebell_kg', 'Istasyon_Agirliklari', 'Kalori_kcal', 'Toplam_Tekrar', 'Sure_dk', 'RPE', 'Form_Puani', 'Esneme', 'Hissiyat', 'Not'];
         const rows = logs.map(l => [
           `"${l.profileName || 'Ben'}"`,
           `"${l.date}"`,
           `"${l.roundsCompleted}"`,
           l.bodyWeightKg || 86,
           l.weightKg,
+          `"${EXERCISES.filter(ex => l.stationWeights && l.stationWeights[ex.id]).map(ex => `${ex.id}:${l.stationWeights[ex.id]}`).join('; ')}"`,
           l.caloriesKcal || 0,
           l.totalReps,
           l.durationMin,
@@ -3376,6 +3727,14 @@
       saveWorkoutLog,
       resetToSetup,
       toggleCuePanel,
+      openInventoryModal,
+      closeInventoryModal,
+      toggleInventoryWeight,
+      addCustomInventoryWeight,
+      saveInventoryModal,
+      openStationWeightModal,
+      closeStationWeightModal,
+      setStationWeight,
       requestFinishWorkout,
       cancelFinishWorkout,
       confirmFinishWorkout,

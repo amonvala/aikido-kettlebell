@@ -29,6 +29,11 @@ service cloud.firestore {
         && request.resource.data.id == profileId;
     }
 
+    // Aileye ortak ayarlar (ör. settings/inventory: evdeki kettlebell'ler)
+    match /settings/{docId} {
+      allow read, write: if isFamily();
+    }
+
     // Diğer her şey kapalı
     match /{document=**} {
       allow read, write: if false;
